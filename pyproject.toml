@@ -7,8 +7,8 @@ name = "photo2object"
 version = "0.0.1"
 description = "One photo of an object in, a clean 3D model at its real-world size out, ready for Blender."
 readme = "README.md"
-license = "MIT"
-license-files = ["LICENSE"]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "Çiğdem Gökdaş" }]
 requires-python = ">=3.10"
 dependencies = []

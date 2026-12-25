@@ -3,7 +3,7 @@
 **One photo of an object in, a clean 3D model at its real-world size out, ready for Blender.**
 
 [![CI](https://github.com/cigdem-gokdas/photo2object/actions/workflows/ci.yml/badge.svg)](https://github.com/cigdem-gokdas/photo2object/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
 [Türkçe](README.tr.md)
 
@@ -44,4 +44,4 @@ uv run photo2object doctor
 
 ## License
 
-Code: [MIT](LICENSE). Model weights are not included and keep their own licenses.
+Code: [Apache 2.0](LICENSE). If you redistribute it, keep the [NOTICE](NOTICE) file; a link back is appreciated. Model weights are not included and keep their own licenses.

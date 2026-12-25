@@ -34,4 +34,4 @@ gerçek boyutu bulacak, sayının nereden geldiğini söyleyecek ve modeli Blend
 
 ## Lisans
 
-Kod [MIT](LICENSE). Model ağırlıkları repoda yok; kendi lisanslarını korurlar.
+Kod [Apache 2.0](LICENSE). Dağıtırken [NOTICE](NOTICE) dosyasını koru; projende bu repoya link verirsen sevinirim. Model ağırlıkları repoda yok; kendi lisanslarını korurlar.
