@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# outputs
+/out/
+
+# model weights (downloaded on first run)
+*.gguf
+*.safetensors
+*.pth
+*.bin
+*.ckpt
+
+# secrets
+.env
+
+# editor / OS / AI tool files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.claude/
+CLAUDE.md
+AGENTS.md
+PLAN.md
