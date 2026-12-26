@@ -79,7 +79,7 @@ def run_checks() -> list[Check]:
     return [
         check_blender(run([find_blender() or "blender", "--version"])),
         check_gpu(run(["nvidia-smi", "--query-gpu=memory.total", "--format=csv,noheader,nounits"])),
-        check_shape_parts(all(find_spec(name) for name in ("torch", "diso"))),
+        check_shape_parts(all(find_spec(name) for name in ("torch", "skimage"))),
         check_disk(free_disk_gb()),
     ]
 
