@@ -1,6 +1,8 @@
 <picture>
-  <source media="(max-width: 600px)" srcset="art/tr/hero-mobile.svg">
-  <img src="art/tr/hero.svg" width="860" alt="photo2object. Bir eşyanın fotoğrafını ver, gerçek boyutunda, Blender&#x27;a hazır 3B modelini al. Boyutun nereden geldiğini söyler. Noktalardan oluşan bir kupa, boyuna kadar uzayan bir cetvelin yanında duruyor.">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/tr/hero-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="art/tr/hero-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="art/tr/hero-dark.svg">
+    <img src="art/tr/hero-light.svg" width="860" alt="photo2object. Bir eşyanın fotoğrafını ver, gerçek boyutunda, Blender&#x27;a hazır 3B modelini al. Boyutun nereden geldiğini söyler. Noktalardan oluşan bir kupa, boyuna kadar uzayan bir cetvelin yanında duruyor.">
 </picture>
 
 # photo2object
@@ -9,10 +11,7 @@
 
 Görüntüden-3B modelleri birimsiz bir şekil verir: kupa da gardırop da aynı büyüklükte çıkar. photo2object gerçek boyutu bulur, sayının nereden geldiğini söyler ve Blender'a metre cinsinden bir model verir. [photo2avatar](https://github.com/cigdem-gokdas/photo2avatar)'ın eşyalar için olan kardeşi.
 
-<picture>
-  <source media="(max-width: 600px)" srcset="art/tr/examples-mobile.svg">
-  <img src="art/tr/examples.svg" width="860" alt="İki satır, banka kartının yanında bir kupa ve bir sandalye: solda fotoğraf, ortada 3B model, sağda modelin arkası">
-</picture>
+<img src="docs/examples.jpg" width="860" alt="İki satır, banka kartının yanında bir kupa ve bir sandalye: solda fotoğraf, ortada 3B model, sağda modelin arkası">
 
 İki fotoğraf da boyutu bilinen nesnelerin render'ı, yani sonuç denetlenebiliyor:
 
@@ -66,8 +65,10 @@ Claude fotoğrafa bakar, eşyanın ne olduğunu söyler, ölçüleri toplar ve m
 ## Nasıl çalışır?
 
 <picture>
-  <source media="(max-width: 600px)" srcset="art/tr/flow-mobile.svg">
-  <img src="art/tr/flow.svg" width="860" alt="Fotoğraftan modele: BiRefNet ile kesim, TripoSG ile şekil, fotoğraftan renk, sonra verdiğin uzunluk ya da referanstan gerçek boyut, en sonunda metre cinsinden GLB ve .blend">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/tr/flow-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="art/tr/flow-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="art/tr/flow-dark.svg">
+    <img src="art/tr/flow-light.svg" width="860" alt="Fotoğraftan modele: BiRefNet ile kesim, TripoSG ile şekil, fotoğraftan renk, sonra verdiğin uzunluk ya da referanstan gerçek boyut, en sonunda metre cinsinden GLB ve .blend">
 </picture>
 
 1. **Kesim.** BiRefNet eşyayı ayırır; birden fazlaysa `--box` ile seçersin.

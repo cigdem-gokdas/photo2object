@@ -32,8 +32,8 @@ T = {"en": dict(line="One photo of an object in. A 3D model at its real size out
                 flow=(("Fotoğraf", "tek eşya"), ("Kesim", "BiRefNet"), ("Şekil", "TripoSG"), ("Renk", "fotoğraftan"), ("Gerçek boyut", "metre"), ("Model", "GLB ve .blend"), ("Bildiğin ölçü", "uzunluk, kart")),
                 flow_alt="Fotoğraftan modele: BiRefNet ile kesim, TripoSG ile şekil, fotoğraftan renk, sonra verdiğin uzunluk ya da referanstan gerçek boyut, en sonunda metre cinsinden GLB ve .blend")}
 for lang, w in T.items():
-    out = "art" if lang == "en" else "art/tr"; Path(out).mkdir(parents=True, exist_ok=True)
-    save(hero("photo2object", w["line"], mug, w["note"], frames=5), "hero", (860, 300), (440, 530), w["alt"], out)
-    pic("docs/examples.jpg", "examples", w["ex"], w["ex_alt"], 780 / 1500, out=out)
-    kinds = ("step", "step", "step", "step", "main", "step", "person"); n = {k: (*x, kind) for k, x, kind in zip("abcdefg", w["flow"], kinds)}
-    save(diagram(n, [*zip("abcde", "bcdef"), ("g", "e")]), "flow", (860, 270), (440, 740), w["flow_alt"], out)
+    out = "art" if lang == "en" else "art/tr"
+    save(hero("photo2object", w["line"], mug, w["note"], frames=5), "hero", (860, 300), (440, 480), w["alt"], out)
+    pic("docs/examples.jpg", "examples", w["ex_alt"], out=out)
+    at = (("photo", 0, 0), ("scissors", 1, 0), ("statue", 2, 0), ("brush", 3, 0), ("ruler", 4, 0), ("cube", 5, 0), ("card", 4, 1)); n = {k: (i, *x, c, r) for k, (i, c, r), x in zip("abcdefg", at, w["flow"])}
+    save(architecture(n, [*zip("abcde", "bcdef"), ("g", "e")]), "flow", (860, 330), (440, 800), w["flow_alt"], out)

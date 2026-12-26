@@ -1,6 +1,8 @@
 <picture>
-  <source media="(max-width: 600px)" srcset="art/hero-mobile.svg">
-  <img src="art/hero.svg" width="860" alt="photo2object. One photo of an object in, a 3D model at its real size out, ready for Blender. It says where the size comes from. A mug made of dots stands beside a ruler that grows to its height.">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/hero-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="art/hero-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="art/hero-dark.svg">
+    <img src="art/hero-light.svg" width="860" alt="photo2object. One photo of an object in, a 3D model at its real size out, ready for Blender. It says where the size comes from. A mug made of dots stands beside a ruler that grows to its height.">
 </picture>
 
 # photo2object
@@ -9,10 +11,7 @@
 
 Image-to-3D models return a shape without a unit: a mug and a wardrobe come out equally big. photo2object finds the real size, says where the number comes from, and gives Blender a model in metres. It is the sibling of [photo2avatar](https://github.com/cigdem-gokdas/photo2avatar), for things instead of people.
 
-<picture>
-  <source media="(max-width: 600px)" srcset="art/examples-mobile.svg">
-  <img src="art/examples.svg" width="860" alt="Two rows, a mug with a bank card and a chair: the photo on the left, the 3D model in the middle, the model from behind on the right">
-</picture>
+<img src="docs/examples.jpg" width="860" alt="Two rows, a mug with a bank card and a chair: the photo on the left, the 3D model in the middle, the model from behind on the right">
 
 Both photos are renders of objects with known sizes, so the result can be checked:
 
@@ -66,8 +65,10 @@ Claude looks at the photo, says what the object is, collects the sizes and build
 ## How it works
 
 <picture>
-  <source media="(max-width: 600px)" srcset="art/flow-mobile.svg">
-  <img src="art/flow.svg" width="860" alt="From photo to model: cut-out with BiRefNet, shape with TripoSG, colour from the photo, then the real size from a length or a reference you give, and a GLB and .blend in metres">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/flow-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="art/flow-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="art/flow-dark.svg">
+    <img src="art/flow-light.svg" width="860" alt="From photo to model: cut-out with BiRefNet, shape with TripoSG, colour from the photo, then the real size from a length or a reference you give, and a GLB and .blend in metres">
 </picture>
 
 1. **Cut-out.** BiRefNet separates the object; `--box` picks one of several.
