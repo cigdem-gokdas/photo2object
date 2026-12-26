@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@NAME@ · photo2object</title>
+<style>
+  body { margin: 0; height: 100vh; overflow: hidden; background: #fdf3f6; color: #3f2f37; font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+  canvas { display: block; }
+  div { position: fixed; left: 20px; top: 16px; }
+  h1 { margin: 0; font-size: 20px; }
+  p { margin: 0; color: #7d6a73; }
+  button { position: fixed; left: 20px; bottom: 20px; font: inherit; color: #3f2f37; background: #f6c9d8; border: 0; border-radius: 10px; padding: 8px 16px; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #a8406b; outline-offset: 2px; }
+</style>
+<!-- three.js (MIT) from jsDelivr -->
+<script type="importmap">{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.186/build/three.module.js/+esm",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186/examples/jsm/"}}</script>
+</head>
+<body>
+<div><h1>@NAME@</h1><p>@FACTS@ · size: @FROM@</p></div>
+<button id="near">With a person (1.70 m)</button>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const size = @METRES@, bytes = Uint8Array.from(atob("@GLB@"), c => c.charCodeAt(0));
+const r = new THREE.WebGLRenderer({ antialias: true });
+r.toneMapping = THREE.NeutralToneMapping;
+r.setPixelRatio(Math.min(devicePixelRatio, 2));
+document.body.append(r.domElement);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 0.005, 500);
+scene.background = new THREE.Color("#fdf3f6");
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+const turn = new OrbitControls(camera, r.domElement);
+const big = Math.max(size.width, size.height, size.depth), cell = big < 0.5 ? 0.1 : 1;
+scene.add(new THREE.GridHelper(cell * 20, 20, "#e3bccb", "#f0dbe3"));
+scene.add((await new GLTFLoader().parseAsync(bytes.buffer, "")).scene);
+
+// a person of 1.70 m, flat, beside the object
+const man = new THREE.Shape();
+[[-.09,0],[-.11,.45],[-.13,.85],[-.16,.78],[-.22,.8],[-.24,1.1],[-.21,1.36],[-.16,1.42],[-.05,1.45],[-.045,1.5],[-.075,1.55],[-.08,1.62],[-.05,1.68],[0,1.7]]
+  .forEach(([x, y], i) => i ? man.lineTo(x, y) : man.moveTo(x, y));
+[[.05,1.68],[.08,1.62],[.075,1.55],[.045,1.5],[.05,1.45],[.16,1.42],[.21,1.36],[.24,1.1],[.22,.8],[.16,.78],[.13,.85],[.11,.45],[.09,0]]
+  .forEach(([x, y]) => man.lineTo(x, y));
+const person = new THREE.Mesh(new THREE.ShapeGeometry(man), new THREE.MeshBasicMaterial({ color: "#e9b7c8", side: THREE.DoubleSide }));
+person.position.x = -(size.width / 2 + 0.4);
+scene.add(person);
+
+function look(withPerson) {
+  const h = withPerson ? Math.max(1.75, size.height) : size.height;
+  const w = withPerson ? size.width + 1 : Math.max(size.width, size.depth), x = withPerson ? -0.35 : 0;
+  const d = 0.62 * Math.max(h, w / Math.min(camera.aspect, 1.6)) / Math.tan(camera.fov * Math.PI / 360) + size.depth / 2;
+  turn.target.set(x, h / 2, 0);
+  camera.position.set(x + d * 0.45, h / 2 + d * 0.25, d * 0.88);
+  turn.update();
+}
+const button = document.getElementById("near");
+button.onclick = () => {
+  person.visible = !person.visible;
+  button.textContent = person.visible ? "Only the object" : "With a person (1.70 m)";
+  look(person.visible);
+};
+function fit() { r.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener("resize", fit);
+fit();
+person.visible = false;
+look(false);
+r.setAnimationLoop(() => { turn.update(); r.render(scene, camera); });
+</script>
+</body>
+</html>

@@ -11,13 +11,29 @@ license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "Çiğdem Gökdaş" }]
 requires-python = ">=3.10"
-dependencies = []
+dependencies = [
+    "numpy>=1.26",
+    "onnxruntime>=1.20",
+    "pillow>=10.4",
+    "scipy>=1.13",
+    "trimesh>=4.5",
+]
 keywords = ["image-to-3d", "blender", "real-world-scale", "gltf", "mcp"]
 classifiers = [
     "Development Status :: 1 - Planning",
     "Environment :: Console",
     "Programming Language :: Python :: 3",
     "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+
+[project.optional-dependencies]
+# making the shape on this machine's GPU; diso is compiled and needs the CUDA toolkit (nvcc)
+triposg = [
+    "diso>=0.1.4",
+    "huggingface_hub>=0.27",
+    "safetensors>=0.4",
+    "torch==2.9.1",
+    "transformers>=4.48,<4.53",
 ]
 
 [project.urls]
@@ -32,6 +48,17 @@ dev = ["pytest>=8", "ruff>=0.6"]
 
 [tool.uv]
 python-preference = "only-managed"
+
+[tool.uv.extra-build-dependencies]
+diso = ["torch==2.9.1", "setuptools", "wheel", "ninja"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["photo2object"]

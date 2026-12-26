@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 from dataclasses import dataclass
+from importlib.util import find_spec
 from pathlib import Path
 
 OK, WARN, FAIL = "ok", "warn", "fail"
@@ -32,10 +33,15 @@ def run(cmd: list[str], timeout: float = 30) -> str | None:
     return p.stdout if p.returncode == 0 else None
 
 
+def find_blender() -> str | None:
+    """The BLENDER variable, or `blender` on PATH."""
+    return os.environ.get("BLENDER") or shutil.which("blender")
+
+
 def check_blender(version_text: str | None) -> Check:
     m = re.search(r"Blender (\d+)\.(\d+)", version_text or "")
     if not m:
-        return Check("Blender", FAIL, "not found", "install Blender 4.2 or newer and put it on PATH")
+        return Check("Blender", FAIL, "not found", "install Blender 4.2 or newer, on PATH or with BLENDER set")
     version = int(m[1]), int(m[2])
     if version < MIN_BLENDER:
         return Check("Blender", FAIL, m[0], "Blender 4.2 or newer is needed")
@@ -46,9 +52,14 @@ def check_gpu(memory_mib: str | None) -> Check:
     """`memory_mib`: one total per line, as nvidia-smi prints them."""
     totals = [int(x) for x in (memory_mib or "").split() if x.isdigit()]
     if not totals:
-        return Check("GPU", WARN, "no NVIDIA GPU found", "generating a shape locally needs one with 8 GB")
+        return Check("GPU", FAIL, "no NVIDIA GPU found", "generating a shape locally needs one with 8 GB")
     status = OK if max(totals) >= MIN_VRAM_MIB else WARN
     return Check("GPU", status, f"{max(totals) / 1024:.0f} GB", "" if status == OK else "8 GB is recommended")
+
+
+def check_shape_parts(found: bool) -> Check:
+    return Check("Shape model", OK if found else FAIL, "installed" if found else "not installed",
+                 "" if found else "uv sync --extra triposg")
 
 
 def check_disk(free_gb: float) -> Check:
@@ -66,8 +77,9 @@ def free_disk_gb() -> float:
 
 def run_checks() -> list[Check]:
     return [
-        check_blender(run(["blender", "--version"])),
+        check_blender(run([find_blender() or "blender", "--version"])),
         check_gpu(run(["nvidia-smi", "--query-gpu=memory.total", "--format=csv,noheader,nounits"])),
+        check_shape_parts(all(find_spec(name) for name in ("torch", "diso"))),
         check_disk(free_disk_gb()),
     ]
 

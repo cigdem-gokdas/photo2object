@@ -1,0 +1,12 @@
+{
+  "name": "photo2object",
+  "description": "photo2object: a photo of an object in, a 3D model at its real-world size out",
+  "owner": { "name": "Çiğdem Gökdaş", "url": "https://github.com/cigdem-gokdas" },
+  "plugins": [
+    {
+      "name": "photo2object",
+      "source": "./plugin",
+      "description": "Build a real-size 3D model of an object from a photo and place it in Blender"
+    }
+  ]
+}

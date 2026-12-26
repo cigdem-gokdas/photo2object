@@ -32,6 +32,11 @@ def test_conflict_is_reported():
     assert fit(CHAIR, [toy, typical]).conflicts == (typical,)
 
 
+def test_exact_sizes_may_differ_by_the_shapes_error():
+    real = [Evidence(a, v, v, v, Source.PRODUCT) for a, v in {"height": 0.9, "width": 0.47, "depth": 0.48}.items()]
+    assert fit({"height": 0.9, "width": 0.45, "depth": 0.5}, real).conflicts == ()
+
+
 def test_same_source_prefers_the_narrower_range():
     wide = Evidence("height", 0.9, 0.5, 1.5, Source.TYPICAL)
     narrow = Evidence("width", 0.45, 0.4, 0.5, Source.TYPICAL)
@@ -42,8 +47,8 @@ def test_bad_input():
     with pytest.raises(ValueError):
         fit(CHAIR, [])
     with pytest.raises(ValueError):
-        Evidence("height", 1, 2, 3, Source.DEPTH)
+        Evidence("height", 1, 2, 3, Source.TYPICAL)
     with pytest.raises(ValueError):
-        Evidence("length", 1, 1, 1, Source.DEPTH)
+        Evidence("length", 1, 1, 1, Source.TYPICAL)
     with pytest.raises(ValueError):
-        fit({**CHAIR, "height": 0}, [Evidence("height", 1, 1, 1, Source.DEPTH)])
+        fit({**CHAIR, "height": 0}, [Evidence("height", 1, 1, 1, Source.TYPICAL)])
