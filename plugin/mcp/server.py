@@ -17,6 +17,7 @@ import subprocess
 from pathlib import Path
 
 from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError  # the only kind whose words reach Claude
 
 mcp = MCPServer("photo2object", instructions=(
     "Turns a photo of one object into a 3D model at its real size (GLB and .blend). Look at the photo first: you say "
@@ -28,8 +29,8 @@ def command() -> list[str]:
         return ["uv", "run", "--project", str(Path(project).expanduser()), "--extra", "triposg", "photo2object"]
     if exe := shutil.which("photo2object"):
         return [exe]
-    raise RuntimeError("photo2object is not installed: clone https://github.com/cigdem-gokdas/photo2object, run "
-                       "`uv sync --extra triposg` in it and set PHOTO2OBJECT_PROJECT to that folder")
+    raise ToolError("photo2object is not installed: clone https://github.com/cigdem-gokdas/photo2object, run "
+                    "`uv sync --extra triposg` in it and set PHOTO2OBJECT_PROJECT to that folder")
 
 
 def run(args: list[str], timeout: int) -> subprocess.CompletedProcess:
@@ -79,7 +80,7 @@ def build_object(photo: str, out_dir: str | None = None, name: str | None = None
     """
     source = Path(photo).expanduser().resolve()
     if not source.is_file():
-        raise ValueError(f"no such photo: {source}")
+        raise ToolError(f"no such photo: {source}")
     out = Path(out_dir).expanduser().resolve() if out_dir else source.parent / "photo2object" / source.stem
     args = ["build", str(source), "-o", str(out), "--seed", str(seed), "--json"]
     for option, values in (("--measured", measured), ("--product", product), ("--typical", typical)):
@@ -95,7 +96,7 @@ def build_object(photo: str, out_dir: str | None = None, name: str | None = None
         args += ["--shape", str(out / "raw.glb")]
     done = run(args, 3600)
     if done.returncode:
-        raise RuntimeError("\n".join(done.stderr.strip().splitlines()[-8:]))
+        raise ToolError("\n".join(done.stderr.strip().splitlines()[-8:]))
     return json.loads(done.stdout)
 
 
