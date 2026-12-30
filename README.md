@@ -94,6 +94,8 @@ Claude looks at the photo, says what the object is, collects the sizes and build
 - Light and shadows in the photo stay in the colours.
 - An object is one mesh: drawers do not open.
 
+**Want to help?** [CONTRIBUTING.md](CONTRIBUTING.md) lists what nobody has tried yet, and what is missing.
+
 ## License
 
 [Apache 2.0](LICENSE). If you redistribute it, keep the [NOTICE](NOTICE) file. Model weights are downloaded, not included: [TripoSG](https://huggingface.co/VAST-AI/TripoSG) (MIT, with [DINOv2](https://github.com/facebookresearch/dinov2), Apache 2.0) and [BiRefNet](https://github.com/ZhengPeng7/BiRefNet) (MIT).
